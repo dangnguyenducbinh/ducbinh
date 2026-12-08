@@ -101,8 +101,17 @@
   }
 
   var url = typeof $request !== 'undefined' && $request ? String($request.url || '') : '';
-  if (!/^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\//.test(url) ||
-      typeof $response === 'undefined' || !$response) return $done({});
+  if (!/^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\//.test(url)) return $done({});
+  if (typeof $response === 'undefined' || !$response) {
+    if (!url.split('?')[0].endsWith('/namespaces/firebase:fetch')) return $done({});
+    var headers = Object.assign({}, $request.headers || {});
+    var conditional = Object.keys(headers).filter(function (key) {
+      return key.toLowerCase() === 'if-none-match';
+    });
+    if (!conditional.length) return $done({});
+    conditional.forEach(function (key) { delete headers[key]; });
+    return $done({ headers: headers });
+  }
 
   try {
     var data = JSON.parse($response.body);
