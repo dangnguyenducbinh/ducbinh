@@ -119,6 +119,13 @@
         if (Array.isArray(overlays)) {
           var captions = [
             {
+              id: 'news_live',
+              text: 'TIN NÓNG',
+              icon: '📰',
+              colors: ['#FF3535', '#E50008'],
+              reactions: ['🔥', '📰', '👀', '⚡']
+            },
+            {
               id: 'aura_farming',
               text: 'Canh tác hào quang',
               icon: '✨',
