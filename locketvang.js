@@ -176,6 +176,17 @@
             }
           ];
 
+          var captionEffects = {
+            news_live: 'fire',
+            aura_farming: 'sparkle',
+            ba_khi: 'fire',
+            niche: 'stars',
+            never_lose: 'sparkle',
+            troi_mua: 'rain',
+            healing: 'snow',
+            retro_2026: 'snow'
+          };
+          
           var items = captions.map(function (c) {
             return {
               overlay_id: 'caption:selfhost_genz_' + c.id,
@@ -192,6 +203,7 @@
                   type: 'emoji',
                   data: c.icon
                 },
+                effect: captionEffects[c.id],
                 suggested_reactions: c.reactions
               }
             };
